@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#2a1a45"/>
+      <stop offset="60%" stop-color="#191424"/>
+      <stop offset="100%" stop-color="#0d0b14"/>
+    </radialGradient>
+    <linearGradient id="flag" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="path" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#fb923c"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+
+  <!-- Карта-сетка -->
+  <g opacity="0.35" stroke="#c084fc" stroke-width="1.5">
+    <path d="M24 44 H104 M24 64 H104 M24 84 H104 M44 24 V104 M64 24 V104 M84 24 V104"/>
+  </g>
+
+  <!-- Извилистый путь истории -->
+  <path d="M20 100 C 40 88, 40 72, 58 68 C 76 64, 78 46, 98 36"
+        fill="none" stroke="url(#path)" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Точки-эпохи -->
+  <circle cx="20" cy="100" r="5" fill="#facc15"/>
+  <circle cx="58" cy="68" r="5" fill="#fbbf24"/>
+  <circle cx="98" cy="36" r="6" fill="#fb923c"/>
+
+  <!-- Город/флаг -->
+  <rect x="74" y="52" width="22" height="26" rx="4" fill="#c084fc"/>
+  <rect x="82" y="42" width="6" height="14" fill="#f5e6ff"/>
+  <path d="M88 42 L104 48 L88 54 Z" fill="url(#flag)"/>
+
+  <!-- Короны/звёзды -->
+  <circle cx="34" cy="30" r="2.2" fill="#f5e6ff"/>
+  <circle cx="44" cy="22" r="1.6" fill="#facc15"/>
+  <circle cx="98" cy="74" r="1.8" fill="#c084fc"/>
+  <circle cx="28" cy="58" r="1.5" fill="#facc15"/>
+</svg>

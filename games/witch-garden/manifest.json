@@ -1,0 +1,1 @@
+{"name":"Witch's Garden","short_name":"WitchGarden","description":"Алхимический сад: поливай грядки, собирай травы, вари зелья.","start_url":"./index.html","display":"standalone","orientation":"portrait","background_color":"#120a20","theme_color":"#1a0f2e","icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
