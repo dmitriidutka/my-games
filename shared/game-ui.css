@@ -37,16 +37,35 @@ html, body {
 }
 .overlay.hidden { display: none; }
 
+/* Полноэкранная оболочка модального окна (ashen-frontier, path-of-history,
+   abyss-driller). Для neon-orbit .modal — это карточка внутри .overlay,
+   её размеры задаёт styles.css игры. */
 .modal {
-  width: min(92vw, 420px);
-  max-height: 86vh;
-  overflow-y: auto;
-  text-align: center;
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(6, 8, 12, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 30;
+}
+.modal.hidden { display: none; }
+/* В neon-orbit .modal — не оверлей, а карточка внутри .overlay.
+   Габариты и фон карточки задаёт neon-orbit/styles.css. */
+.overlay .modal {
+  position: static;
+  inset: auto;
+  display: block;
+  padding: 0;
+  background: transparent;
+  z-index: auto;
 }
 
 .modal-card {
-  width: 100%;
-  max-width: 440px;
+  width: min(92vw, 440px);
   max-height: 86vh;
   overflow-y: auto;
   display: flex;
@@ -54,6 +73,7 @@ html, body {
   gap: 12px;
   padding: 18px;
   border-radius: 16px;
+  text-align: center;
 }
 
 .modal-title {
