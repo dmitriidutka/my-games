@@ -1,0 +1,35 @@
+:root {
+  --accent: #c084fc;
+  --accent-text: #1a0f2e;
+}
+
+.modal { display: none; }
+.modal.show { display: flex; }
+
+.res-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.res-box { background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 9px; padding: 5px 6px; text-align: center; }
+.res-label { font-size: 10px; opacity: 0.6; }
+.res-val { font-size: 14px; font-weight: 800; }
+
+.unit-row { display: flex; gap: 6px; }
+.unit-btn {
+  flex: 1; padding: 6px 4px; border-radius: 9px;
+  border: 1px solid var(--border); background: rgba(255,255,255,0.06);
+  color: var(--text); font-size: 11px; font-weight: 700; cursor: pointer;
+}
+.unit-btn:disabled { opacity: 0.4; cursor: default; }
+
+.shop-item .info { text-align: left; flex: 1; }
+.shop-item .name { font-size: 13px; font-weight: 700; }
+.shop-item .desc { font-size: 11px; opacity: 0.65; }
+.shop-item .buy {
+  padding: 6px 12px; border-radius: 10px; border: none;
+  background: linear-gradient(135deg, #c084fc, #a855f7);
+  color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
+}
+.shop-item .buy:disabled { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.4); cursor: default; }
+
+.hud-toast {
+  color: #fef08a;
+  max-width: 160px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}

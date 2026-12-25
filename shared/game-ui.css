@@ -1,0 +1,262 @@
+/**
+ * src/shared/game-ui.css
+ * Единая база UI-оболочки для всех игр.
+ * Здесь только общие классы (оверлеи, кнопки, шапки/подушки, сетки).
+ * Цветовая палитра и уникальные элементы HUD остаются в styles.css игры.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+/* Безопасные отступы под чёлки/свотчбары */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ===== Оверлеи ===== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(6, 9, 20, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 20;
+}
+.overlay.hidden { display: none; }
+
+.modal {
+  width: min(92vw, 420px);
+  max-height: 86vh;
+  overflow-y: auto;
+  text-align: center;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 440px;
+  max-height: 86vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  border-radius: 16px;
+}
+
+.modal-title {
+  font-size: 18px;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* ===== Кнопки ===== */
+.btn {
+  padding: 9px 14px;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+.btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.45; cursor: default; }
+
+.btn-primary {
+  background: var(--accent, #38bdf8);
+  color: var(--accent-text, #06121e);
+}
+
+.btn-secondary,
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.16));
+  color: var(--text, #fff);
+}
+
+.btn-donate {
+  background: rgba(250, 204, 21, 0.12);
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  color: #fde047;
+}
+
+.btn-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.2));
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text, #fff);
+  font-size: 15px;
+  cursor: pointer;
+}
+.icon-btn:active { transform: scale(0.94); }
+
+/* ===== Крупные панели HUD ===== */
+.hud-top {
+  position: fixed;
+  top: max(10px, var(--safe-top));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(94vw, 520px);
+  display: grid;
+  grid-template-columns: 1fr 1.2fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: var(--panel, rgba(18, 22, 33, 0.92));
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 10;
+}
+
+.hud-bottom {
+  position: fixed;
+  bottom: max(10px, var(--safe-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(94vw, 520px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 10;
+}
+
+.panel-box {
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+
+.hud-col { display: flex; flex-direction: column; gap: 3px; }
+.hud-center { align-items: center; text-align: center; }
+.hud-right { flex-direction: row; align-items: center; gap: 6px; }
+.hud-title { font-size: 13px; font-weight: 700; }
+.hud-sub { font-size: 11px; color: var(--muted, #9ca3af); }
+
+/* ===== Полосы прогресса ===== */
+.bar-wrap {
+  width: 100%;
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  width: 100%;
+  transition: width 0.15s ease;
+}
+
+/* ===== Бейджи и чипы ===== */
+.badge {
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.chip {
+  padding: 7px 6px;
+  border-radius: 9px;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text, #fff);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.chip.selected {
+  border-color: var(--accent, #38bdf8);
+}
+
+/* ===== Мелкие сетки и служебные классы ===== */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+.hint-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  font-size: 12px;
+}
+.hint-box {
+  padding: 8px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+}
+
+.hud-toast {
+  font-size: 10px;
+  font-weight: 700;
+  min-height: 13px;
+  text-align: center;
+}
+
+/* ===== Витрина: карточки магазина ===== */
+.shop-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+  margin-bottom: 16px;
+}
+.shop-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+.shop-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.buy-btn {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--accent, #38bdf8);
+  background: transparent;
+  color: var(--text, #fff);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.buy-btn:disabled { opacity: 0.45; cursor: default; }

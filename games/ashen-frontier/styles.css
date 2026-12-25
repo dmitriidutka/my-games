@@ -1,0 +1,16 @@
+:root { --accent: #f97316; --accent-text: #fff; }
+
+.party-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.hero-card {
+  padding: 6px; border-radius: 10px; background: rgba(255,255,255,0.06);
+  border: 1px solid var(--border); text-align: left; cursor: pointer;
+}
+.hero-card.active { border-color: var(--accent); background: rgba(249,115,22,0.16); }
+.hero-card.dead { opacity: 0.4; }
+
+.chip.selected { background: rgba(249,115,22,0.22); }
+
+.upg-item {
+  padding: 9px; border-radius: 10px; background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px;
+}
