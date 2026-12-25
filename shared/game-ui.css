@@ -54,11 +54,15 @@ html, body {
 }
 .modal.hidden { display: none; }
 /* В neon-orbit .modal — не оверлей, а карточка внутри .overlay.
-   Габариты и фон карточки задаёт neon-orbit/styles.css. */
+   Оставляем flex-column + центрирование, чтобы карточка стояла по центру,
+   а width/max-width/фон задаёт neon-orbit/styles.css. */
 .overlay .modal {
   position: static;
   inset: auto;
-  display: block;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   padding: 0;
   background: transparent;
   z-index: auto;
