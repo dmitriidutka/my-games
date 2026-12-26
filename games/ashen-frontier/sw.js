@@ -1,1 +1,38 @@
-const CACHE_NAME="ashen-frontier-v3-20261225122749",ASSETS=["./index.html","./styles.css","./data.js","./renderer.js","./game.js","./manifest.json","./icon.svg","../../shared/config.js","../../shared/core.js","../../shared/modules.js","../../shared/layout.js","../../shared/ui.css","../../shared/game-ui.css"];self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE_NAME).then(e=>e.addAll(ASSETS))),self.skipWaiting()}),self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(e=>Promise.all(e.map(e=>e!==CACHE_NAME?caches.delete(e):null)))),self.clients.claim()}),self.addEventListener("fetch",e=>{"GET"===e.request.method&&e.respondWith(caches.match(e.request).then(s=>s||fetch(e.request).catch(()=>caches.match("./index.html"))))});
+const CACHE_NAME = 'ashen-frontier-v3-my4exia9';
+const ASSETS = [
+  './index.html',
+  './styles.css',
+  './data.js',
+  './renderer.js',
+  './game.js',
+  './manifest.json',
+  './icon.svg',
+  '../../shared/config.js',
+  '../../shared/core.js',
+  '../../shared/modules.js',
+  '../../shared/layout.js',
+  '../../shared/ui.css'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)));
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.map((key) => (key !== CACHE_NAME ? caches.delete(key) : null)))
+    )
+  );
+  self.clients.claim();
+});
+
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  event.respondWith(
+    caches.match(event.request).then((cached) => {
+      return cached || fetch(event.request).catch(() => caches.match('./index.html'));
+    })
+  );
+});

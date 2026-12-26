@@ -10,6 +10,7 @@
 }
 
 * {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
   user-select: none;
@@ -32,15 +33,17 @@ html, body {
   touch-action: manipulation;
 }
 
-/* Верхний HUD (раскладка в game-ui.css) */
+/* Верхний HUD */
 .hud-top {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
   left: 12px;
   right: 12px;
-  width: auto;
-  transform: none;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
+  gap: 8px;
+  z-index: 10;
   pointer-events: none;
 }
 
@@ -78,6 +81,7 @@ html, body {
 }
 
 .bar-fill {
+  height: 100%;
   transition: width 0.2s ease;
 }
 
@@ -85,6 +89,8 @@ html, body {
 .lvl-fill { background: linear-gradient(90deg, #38bdf8, #facc15); }
 
 .hud-right {
+  display: flex;
+  align-items: center;
   gap: 8px;
   pointer-events: auto;
 }
@@ -93,14 +99,24 @@ html, body {
   width: 38px;
   height: 38px;
   border-radius: 12px;
+  border: 1px solid var(--border);
   background: rgba(16, 22, 38, 0.85);
+  color: var(--text);
   font-size: 16px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
 }
 
 /* Нижняя панель расходников */
 .hud-bottom {
-  flex-direction: row;
+  position: fixed;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
   gap: 10px;
+  z-index: 10;
 }
 
 .skill-btn {
@@ -142,20 +158,31 @@ html, body {
   transform: translateX(-50%) translateY(0);
 }
 
-/* Оверлеи (база — в game-ui.css) */
+/* Оверлеи (Меню, Магазин, Пауза) */
 .overlay {
+  position: fixed;
+  inset: 0;
   background: rgba(7, 10, 18, 0.86);
   backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 20;
 }
+
+.overlay.hidden { display: none; }
 
 .modal {
   width: 100%;
   max-width: 400px;
   max-height: 88vh;
+  overflow-y: auto;
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 20px;
   padding: 22px 18px;
+  text-align: center;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
 }
 
@@ -209,14 +236,24 @@ html, body {
   color: #fff;
 }
 
-/* Кнопки: габариты меню (стили и цвета — в game-ui.css) */
+.btn-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .btn {
   width: 100%;
   padding: 13px 16px;
   border-radius: 12px;
+  border: none;
   font-size: 15px;
   font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.1s;
 }
+
+.btn:active { transform: scale(0.98); }
 
 .btn-primary {
   background: linear-gradient(135deg, #00f0ff, #0284c7);
@@ -224,10 +261,37 @@ html, body {
 }
 
 .btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--text);
+}
+
+.btn-donate {
+  background: rgba(250, 204, 21, 0.12);
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  color: #fde047;
 }
 
 /* Магазин и скины */
+.shop-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+  margin-bottom: 16px;
+}
+
+.shop-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
 .shop-info h3 {
   font-size: 14px;
   margin-bottom: 3px;
@@ -247,6 +311,13 @@ html, body {
   padding: 8px 12px;
   font-size: 12px;
   font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.buy-btn:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
 }
 
 .buy-btn.equipped {
