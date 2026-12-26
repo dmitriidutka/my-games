@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ashen-frontier-v3-my4grnlv';
+const CACHE_NAME = 'ashen-frontier-v3-my4i9xsi';
 const ASSETS = [
   './index.html',
   './styles.css',

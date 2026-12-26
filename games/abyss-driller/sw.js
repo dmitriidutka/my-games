@@ -1,4 +1,4 @@
-const CACHE_NAME = 'abyss-driller-v3-my4grnlv';
+const CACHE_NAME = 'abyss-driller-v3-my4i9xsi';
 const ASSETS = [
   './index.html',
   './styles.css',
